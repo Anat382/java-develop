@@ -1,0 +1,22 @@
+plugins {
+    id 'java'
+}
+
+dependencies {
+    implementation 'com.google.guava:guava:33.3.1-jre'
+}
+
+jar {
+    archiveBaseName.set('hw01-gradle')
+    archiveVersion.set('1.0-SNAPSHOT')
+    
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    
+    manifest {
+        attributes 'Main-Class': 'HelloOtus'
+    }
+    
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+}
